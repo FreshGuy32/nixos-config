@@ -31,3 +31,16 @@ See [modules/vm.nix](modules/vm.nix)
 ```console
 nix run .#vm
 ```
+
+- Disko
+
+```console
+sudo mount -o remount,size=8G /nix/.rw-store
+
+sudo nix --experimental-features " nix-command flakes" \
+run github:nix-community/disko/latest/#disko-install -- \
+--flake /tmp/config/etc/nixos#<HOST> \
+--disk main /dev/disk/by-id/<ID> \
+--extra-files /tmp/config/etc/nixos /etc/nixos \
+--write-efi-boot-entries
+```

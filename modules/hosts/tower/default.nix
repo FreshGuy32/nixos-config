@@ -6,6 +6,13 @@
         "nvidia-settings"
       ])
 
+      den.aspects.apps.dev.docker
+      den.aspects.apps.dev.nh
+      den.aspects.apps.dev.ollama
+
+      den.aspects.apps.gaming.steam
+      den.aspects.apps.utility.coolercontrol
+
       den.aspects.core.boot
       den.aspects.core.locale
       den.aspects.core.services
@@ -13,6 +20,9 @@
       den.aspects.hardware.audio
       den.aspects.hardware.bluetooth
       den.aspects.hardware.graphics
+      den.aspects.hardware.kernel
+
+      den.aspects.core.impermanence
     ];
 
     nixos = { config, ... }: {
@@ -27,7 +37,6 @@
 
         package = config.boot.kernelPackages.nvidiaPackages.production;
       };
-      hardware.nvidia-container-toolkit.enable = true;
     };
   };
 }

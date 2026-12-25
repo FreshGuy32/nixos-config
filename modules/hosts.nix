@@ -5,7 +5,16 @@
   den.hosts.x86_64-linux.pc = {
     hostName = "tower";
 
-    users.mathias = { };
+    users.mathias = {
+      extraGroups = [ "docker" ];
+    };
+  };
+  
+  den.hosts.x86_64-linux.hyperv = {
+    hostName = "hyperv";
+
+    users.mathias = {
+    };
   };
 
   # define an standalone home-manager for mathias

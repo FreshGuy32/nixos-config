@@ -1,0 +1,3 @@
+[submodule "submodules/nix-skills"]
+	path = submodules/nix-skills
+	url = https://github.com/olafkfreund/nix-skills.git

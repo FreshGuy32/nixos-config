@@ -20,9 +20,11 @@
         environment.systemPackages = [ pkgs.game-devices-udev-rules ];
       };
 
-    provides.to-users.home-persist.directories = [
-      ".steam"
-      ".local/share/Steam"
-    ];
+    persistHome = {
+      directories = [
+        ".steam"
+        ".local/share/Steam"
+      ];
+    };
   };
 }

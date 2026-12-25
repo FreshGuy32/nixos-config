@@ -1,4 +1,4 @@
-{ den, ... }: {
+_: {
   den.aspects.hardware.audio.nixos = _: {
     services.pulseaudio.enable = false;
     security.rtkit.enable = true;

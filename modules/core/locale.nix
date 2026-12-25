@@ -1,4 +1,4 @@
-{ den, ... }: {
+_: {
   den.aspects.core.locale.nixos = _: {
     time.timeZone = "Europe/Vienna";
 

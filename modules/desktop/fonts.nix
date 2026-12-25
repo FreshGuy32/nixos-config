@@ -1,4 +1,4 @@
-{ den, ... }:
+_:
 let
   fontPkgs = pkgs: [
     pkgs.dejavu_fonts
@@ -13,7 +13,7 @@ let
     pkgs.roboto
     pkgs.roboto-mono
     pkgs.source-code-pro
-    pkgs.ttf_bitstream_vera
+    pkgs.ttf-bitstream-vera
   ];
 in
 {

@@ -1,4 +1,4 @@
-{ den, ... }: {
+_: {
   den.aspects.apps.dev.virtualization = {
     homeManager =
       { pkgs, ... }:
