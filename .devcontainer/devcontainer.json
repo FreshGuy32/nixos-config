@@ -1,0 +1,56 @@
+{
+    "name": "Ubuntu",
+    "image": "mcr.microsoft.com/devcontainers/base:resolute",
+    "features": {
+        "ghcr.io/devcontainers/features/nix:1": {
+            "multiUser": true,
+            "version": "latest",
+            "extraNixConfig": "experimental-features = nix-command flakes\nsandbox = false"
+        },
+        "ghcr.io/devcontainers/features/node:2": {}
+    },
+    "postCreateCommand": "nix profile add 'github:NixOS/nixpkgs/nixos-25.11#nixd' 'github:NixOS/nixpkgs/nixos-25.11#nixfmt'",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "jnoortheen.nix-ide",
+                "saoudrizwan.claude-dev",
+                "eamodio.gitlens"
+            ],
+            "settings": {
+                "[nix]": {
+                    "editor.formatOnSave": true
+                },
+                "nix.enableLanguageServer": true,
+                "nix.serverPath": "nixd",
+                "nix.serverSettings": {
+                    "nixd": {
+                        "options": {
+                            "den": {
+                                "expr": "(builtins.getFlake \"/workspaces/nixos-config\").debug.options"
+                            },
+                            "nixos": {
+                                "expr": "(builtins.getFlake \"/workspaces/nixos-config\").nixosConfigurations.pc.options"
+                            }
+                        }
+                    }
+                },
+                "nix.formatterPath": "nixfmt"
+            }
+        }
+    },
+    "mounts": [
+        {
+            "source": "my-nix-store",
+            "target": "/nix",
+            "type": "volume"
+        }
+    ],
+    "remoteEnv": {
+        "NIXPKGS": "/workspaces/nixpkgs",
+        "PATH": "${containerEnv:PATH}:/home/vscode/.local/state/nix/profiles/profile/bin"
+    },
+    "runArgs": [
+        "--network=host"
+    ]
+}

@@ -1,5 +1,5 @@
-{ den, ... }: {
-  den.aspects.apps.dev.nixos = {
+_: {
+  den.aspects.apps.dev.nixos-tools = {
     homeManager =
       { pkgs, ... }:
       {

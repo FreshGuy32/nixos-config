@@ -1,4 +1,4 @@
-{ den, ... }: {
+_: {
   den.aspects.apps.communication.legcord = {
     homeManager =
       { pkgs, ... }:
@@ -7,5 +7,9 @@
           legcord
         ];
       };
+
+    persistHome.directories = [
+      ".config/legcord"
+    ];
   };
 }

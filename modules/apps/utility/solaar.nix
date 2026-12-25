@@ -1,4 +1,4 @@
-{ den, ... }: {
+_: {
   den.aspects.apps.utility.solaar = {
     homeManager =
       { pkgs, ... }:
@@ -7,7 +7,12 @@
           solaar
         ];
       };
-    services.udev.extraRules = ''
+
+    persistHome.directories = [
+      ".config/solaar"
+    ];
+
+    nixos.services.udev.extraRules = ''
       # This rule was added by Solaar.
       #
       # Allows non-root users to have raw access to Logitech devices.

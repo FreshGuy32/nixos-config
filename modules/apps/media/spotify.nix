@@ -13,5 +13,9 @@
           spotify
         ];
       };
+
+    persistHome.directories = [
+      ".config/spotify"
+    ];
   };
 }

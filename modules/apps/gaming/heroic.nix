@@ -1,4 +1,4 @@
-{ den, ... }: {
+_: {
   den.aspects.apps.gaming.heroic = {
     homeManager =
       { pkgs, ... }:
@@ -7,5 +7,10 @@
           heroic
         ];
       };
+
+    persistHome.directories = [
+      ".config/heroic"
+      ".local/share/heroic"
+    ];
   };
 }

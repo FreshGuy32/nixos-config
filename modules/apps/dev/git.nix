@@ -1,15 +1,21 @@
-{ den, ... }: {
+_: {
   den.aspects.apps.dev.git = {
-    homeManager =
-      _:
+    nixos.programs.git = {
+      enable = true;
+      config.safe.directory = [ "/etc/nixos" ];
+    };
+
+    provides.to-users.homeManager =
+      { config, ... }:
       {
         programs.git = {
           enable = true;
-          settings.user = {
-            name = "FreshGuy32";
-            email = "mathias.trapl@gmail.com";
-          };
+          settings.credential.helper = "store --file=${config.xdg.dataHome}/git/credentials";
         };
       };
+
+    persistHome.directories = [
+      ".local/share/git" # credential store
+    ];
   };
 }

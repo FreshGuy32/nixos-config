@@ -1,13 +1,15 @@
-{ den, ... }: {
+_: {
   den.aspects.apps.communication.thunderbird = {
-    homeManager =
-      _:
-      {
-        programs.thunderbird = {
-          enable = true;
+    homeManager = _: {
+      programs.thunderbird = {
+        enable = true;
 
-          profiles = { };
-        };
+        profiles = { };
       };
+    };
+
+    persistHome.directories = [
+      ".thunderbird"
+    ];
   };
 }

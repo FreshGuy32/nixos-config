@@ -14,6 +14,9 @@
       system.stateVersion = "26.05";
       home-manager.useUserPackages = true;
       home-manager.useGlobalPkgs = true;
+
+      networking.hostId = "8425e349";
+      boot.zfs.forceImportRoot = false;
     };
 
     homeManager.home.stateVersion = "26.05";

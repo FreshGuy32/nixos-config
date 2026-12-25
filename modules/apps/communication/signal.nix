@@ -1,4 +1,4 @@
-{ den, ... }: {
+_: {
   den.aspects.apps.communication.signal = {
     homeManager =
       { pkgs, ... }:
@@ -7,5 +7,9 @@
           signal-desktop
         ];
       };
+
+    persistHome.directories = [
+      ".config/Signal"
+    ];
   };
 }

@@ -31,3 +31,27 @@ See [modules/vm.nix](modules/vm.nix)
 ```console
 nix run .#vm
 ```
+
+- Disko
+
+```console
+sudo mount -o remount,size=16G /nix/.rw-store
+
+sudo nix --experimental-features "nix-command flakes" \
+run github:nix-community/disko/latest/#disko-install -- \
+--flake /tmp/config/etc/nixos#hyperv \
+--disk main /dev/sda \
+--extra-files /tmp/config/etc/nixos /etc/nixos \
+--write-efi-boot-entries
+
+sudo nix --experimental-features "nix-command flakes" \
+  run github:nix-community/disko/latest -- \
+  --mode destroy,format,mount \
+  --flake '/tmp/config/etc/nixos#hyperv'
+
+sudo mkdir -p /mnt/etc/nixos
+sudo cp -a /tmp/config/etc/nixos/. /mnt/etc/nixos/
+
+sudo nixos-install \
+  --flake '/mnt/etc/nixos#hyperv'
+```
